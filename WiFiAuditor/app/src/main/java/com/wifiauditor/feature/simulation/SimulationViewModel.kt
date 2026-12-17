@@ -1,6 +1,5 @@
 package com.wifiauditor.feature.simulation
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wifiauditor.core.security.SecurityProfile
 import com.wifiauditor.core.simulation.DeauthAssessment
@@ -10,7 +9,10 @@ import com.wifiauditor.core.simulation.DictionaryAttackSimulator
 import com.wifiauditor.core.simulation.EvilTwinDetector
 import com.wifiauditor.core.simulation.TwinAnalysis
 import com.wifiauditor.core.simulation.WpaPmk
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import com.wifiauditor.data.repository.AuditRepository
+import com.wifiauditor.data.wordlist.Wordlist
 import com.wifiauditor.data.repository.NetworkInfoState
 import com.wifiauditor.data.repository.WifiScanState
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +34,8 @@ data class DictionaryUiState(
     val error: String? = null,
 )
 
-class SimulationViewModel(private val repository: AuditRepository) : ViewModel() {
+class SimulationViewModel(application: Application, private val repository: AuditRepository) : AndroidViewModel(application) {
+    private val wordlist = Wordlist(application)
     val wifi: StateFlow<WifiScanState> = repository.wifi
     val network: StateFlow<NetworkInfoState> = repository.network
 
@@ -65,8 +68,9 @@ class SimulationViewModel(private val repository: AuditRepository) : ViewModel()
                 _dictionary.value = DictionaryUiState(running = true, phase = "Medindo desempenho de PBKDF2-SHA1 (4096 iterações) neste aparelho…")
                 val rate = withContext(Dispatchers.Default) { WpaPmk.benchmark(iterations = 30) }
                 _dictionary.update { it.copy(benchmarkPmkPerSecond = rate, phase = "Testando candidatos do dicionário com regras de mutação…") }
+                _dictionary.update { it.copy(phase = "Testando ${String.format(java.util.Locale.forLanguageTag("pt-BR"), "%,d", wordlist.count)} senhas vazadas e variações do dicionário…") }
                 val result = withContext(Dispatchers.Default) {
-                    DictionaryAttackSimulator.run(password, rate) { !isActive }
+                    DictionaryAttackSimulator.run(password, rate, wordlist.sequence(), wordlist.count) { !isActive }
                 }
                 _dictionary.update { it.copy(running = false, phase = null, result = result) }
             } catch (t: Throwable) {

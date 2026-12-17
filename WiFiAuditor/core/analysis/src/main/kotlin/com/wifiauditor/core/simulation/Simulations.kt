@@ -56,12 +56,20 @@ object DictionaryRules {
 
     val baseWords: List<String> get() = (Wordlists.commonPasswords + Wordlists.dictionaryWords).distinct()
 
-    fun candidates(): Sequence<String> = sequence {
+    /**
+     * Candidatos na mesma ordem que um atacante usaria: primeiro as senhas comuns,
+     * depois a lista grande de senhas vazadas ([leaked]) e, por fim, palavras do
+     * dicionário com regras de mutação (maiúsculas, leet, sufixos, anos).
+     */
+    fun candidates(leaked: Sequence<String> = emptySequence()): Sequence<String> = sequence {
         for (w in Wordlists.commonPasswords) yield(w)
+        yieldAll(leaked)
         for (w in baseWords) for (v in variants(w)) for (s in suffixes) yield(v + s)
     }
 
-    fun estimatedSize(): Long = Wordlists.commonPasswords.size.toLong() + baseWords.sumOf { variants(it).size.toLong() } * suffixes.size
+    fun ruleSpace(): Long = Wordlists.commonPasswords.size.toLong() + baseWords.sumOf { variants(it).size.toLong() } * suffixes.size
+
+    fun estimatedSize(leakedCount: Long = 0): Long = ruleSpace() + leakedCount
 }
 
 data class DictionaryAttackResult(
@@ -80,12 +88,18 @@ object DictionaryAttackSimulator {
      * A comparação é feita sobre o texto do candidato (equivalente lógico à comparação de PMK),
      * e o custo real é extrapolado pelo benchmark de PBKDF2 deste aparelho.
      */
-    fun run(password: CharArray, devicePmkPerSecond: Double, isCancelled: () -> Boolean = { false }): DictionaryAttackResult {
+    fun run(
+        password: CharArray,
+        devicePmkPerSecond: Double,
+        leaked: Sequence<String> = emptySequence(),
+        leakedCount: Long = 0,
+        isCancelled: () -> Boolean = { false },
+    ): DictionaryAttackResult {
         val start = System.currentTimeMillis()
         var attempts = 0L
         var found = false
         val target = String(password)
-        for (c in DictionaryRules.candidates()) {
+        for (c in DictionaryRules.candidates(leaked)) {
             attempts++
             if (c == target) { found = true; break }
             if (attempts % 4096 == 0L && isCancelled()) break
@@ -94,7 +108,7 @@ object DictionaryAttackSimulator {
         return DictionaryAttackResult(
             found = found,
             attempts = attempts,
-            candidateSpace = DictionaryRules.estimatedSize(),
+            candidateSpace = DictionaryRules.estimatedSize(leakedCount),
             elapsedMillis = elapsed,
             devicePmkPerSecond = devicePmkPerSecond,
             gpuSecondsToFind = if (found) attempts / AttackScenarios.WPA2_SINGLE_GPU else null,

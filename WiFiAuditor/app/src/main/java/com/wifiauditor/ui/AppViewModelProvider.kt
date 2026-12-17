@@ -17,7 +17,7 @@ object AppViewModelProvider {
         initializer { DashboardViewModel(repository()) }
         initializer { NetworksViewModel(repository()) }
         initializer { LanViewModel(repository()) }
-        initializer { SimulationViewModel(repository()) }
+        initializer { SimulationViewModel((this[APPLICATION_KEY] as WiFiAuditorApp), repository()) }
         initializer { ReportViewModel(repository()) }
     }
 }

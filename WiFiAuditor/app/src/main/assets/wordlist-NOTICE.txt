@@ -1,0 +1,7 @@
+wordlist.txt.gz — 1.200.000 senhas mais comuns (ordenadas por frequência),
+compiladas a partir do projeto SecLists (https://github.com/danielmiessler/SecLists),
+listas "xato-net-10-million-passwords" e "Pwdb_top", distribuídas sob a licença MIT.
+
+Uso exclusivo: comparar LOCALMENTE, no aparelho, a senha que o próprio usuário
+digita, para avaliar a segurança da sua própria rede. Nenhuma senha é armazenada
+ou transmitida.

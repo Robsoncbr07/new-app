@@ -80,7 +80,8 @@ fun SimulationScreen(onBack: () -> Unit, vm: SimulationViewModel = viewModel(fac
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            NoticeBanner("Estas simulações estimam a resistência da SUA rede usando apenas cálculos locais e dados já coletados passivamente. Nenhum quadro, handshake ou tentativa de login é enviado a qualquer equipamento.")
+            NoticeBanner("Estas simulações estimam a resistência da SUA rede usando apenas cálculos locais e dados já coletados passivamente. Nenhum quadro, handshake ou tentativa de login é enviado a qualquer equipamento. Use somente em redes próprias ou autorizadas.")
+            NoticeBanner("Captura de tráfego pelo ar e desautenticação NÃO são realizadas: o Android não permite a apps comuns e seriam técnicas ofensivas. A avaliação da senha abaixo é equivalente, pois um ataque real também consiste em adivinhar a senha.", color = com.wifiauditor.ui.theme.CyberAmber)
             DictionarySection(vm)
             BruteForceSection()
             WpsSection(vm)
