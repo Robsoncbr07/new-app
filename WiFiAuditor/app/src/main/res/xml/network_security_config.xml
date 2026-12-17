@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  O app só faz requisições HTTP para dispositivos da rede local (ex.: painel do roteador),
+  justamente para verificar se eles expõem interfaces sem criptografia. Endereços locais
+  não podem ser listados por faixa aqui, então o texto claro é permitido de forma geral;
+  o código só abre conexões para IPs privados da sub-rede atual.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
