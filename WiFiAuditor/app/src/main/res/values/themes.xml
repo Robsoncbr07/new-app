@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WiFiAuditor" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/navy_800</item>
+        <item name="android:statusBarColor">@color/navy_900</item>
+        <item name="android:navigationBarColor">@color/navy_900</item>
+        <item name="android:colorAccent">@color/green_400</item>
+    </style>
+</resources>
