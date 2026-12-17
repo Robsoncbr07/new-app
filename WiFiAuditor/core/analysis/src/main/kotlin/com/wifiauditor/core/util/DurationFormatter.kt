@@ -27,11 +27,11 @@ object DurationFormatter {
     }
 
     fun rate(perSecond: Double): String = when {
-        perSecond >= 1e12 -> String.format(Locale.US, "%.1f T/s", perSecond / 1e12)
-        perSecond >= 1e9 -> String.format(Locale.US, "%.1f G/s", perSecond / 1e9)
-        perSecond >= 1e6 -> String.format(Locale.US, "%.1f M/s", perSecond / 1e6)
-        perSecond >= 1e3 -> String.format(Locale.US, "%.1f k/s", perSecond / 1e3)
-        else -> String.format(Locale.US, "%.1f /s", perSecond)
+        perSecond >= 1e12 -> String.format(Locale.forLanguageTag("pt-BR"), "%.1f T/s", perSecond / 1e12)
+        perSecond >= 1e9 -> String.format(Locale.forLanguageTag("pt-BR"), "%.1f G/s", perSecond / 1e9)
+        perSecond >= 1e6 -> String.format(Locale.forLanguageTag("pt-BR"), "%.1f M/s", perSecond / 1e6)
+        perSecond >= 1e3 -> String.format(Locale.forLanguageTag("pt-BR"), "%.1f k/s", perSecond / 1e3)
+        else -> String.format(Locale.forLanguageTag("pt-BR"), "%.1f /s", perSecond)
     }
 
     private fun plural(n: Long, one: String, many: String) = if (n == 1L) "1 $one" else "$n $many"

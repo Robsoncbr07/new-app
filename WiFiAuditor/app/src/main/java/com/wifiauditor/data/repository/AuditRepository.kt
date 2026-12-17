@@ -305,6 +305,16 @@ class AuditRepository(
         return _network.value.info
     }
 
+    /** Injeta um estado conhecido. Usado apenas por testes de interface (capturas de tela). */
+    @androidx.annotation.VisibleForTesting
+    fun seed(wifi: WifiScanState, network: NetworkInfoState, devices: DeviceScanState, exposure: ExposureState, authorize: Boolean = true) {
+        _wifi.value = wifi
+        _network.value = network
+        _devices.value = devices
+        _exposure.value = exposure
+        if (authorize) confirmAuthorization()
+    }
+
     /** Auditoria completa: informações de rede, Wi-Fi, dispositivos e exposição, nessa ordem. */
     fun runFullAudit(includeLan: Boolean): Job = scope.launch {
         refreshNetworkInfo().join()

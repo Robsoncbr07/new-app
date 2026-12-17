@@ -7,6 +7,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -119,16 +120,22 @@ fun BarChart(entries: List<BarEntry>, modifier: Modifier = Modifier, height: Dp 
         verticalAlignment = Alignment.Bottom,
     ) {
         for (e in entries) {
-            Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
-                if (e.value > 0) Text(valueFormatter(e.value), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val frac = (e.value / max).coerceIn(0f, 1f)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(((height.value - 34f) * frac).coerceAtLeast(2f).dp)
-                        .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
-                        .background(if (e.highlight) e.color else e.color.copy(alpha = 0.6f)),
-                )
+            Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // Área das barras ocupa o espaço restante; a barra mais alta usa 80% dela, deixando lugar para o valor.
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                    val frac = (e.value / max).coerceIn(0f, 1f)
+                    val barHeight = (maxHeight * 0.8f * frac).coerceAtLeast(2.dp)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (e.value > 0) Text(valueFormatter(e.value), fontSize = 10.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(barHeight)
+                                .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                                .background(if (e.highlight) e.color else e.color.copy(alpha = 0.6f)),
+                        )
+                    }
+                }
                 Spacer(Modifier.height(4.dp))
                 Text(e.label, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

@@ -31,7 +31,8 @@ class FeatureLogicTest {
     }
 
     @Test fun filtersAndSorting() {
-        assertEquals(listOf("Aberta", "Antiga"), NetworksViewModel.apply(nets, NetworkFilter.INSECURE, NetworkSort.NAME).map { it.ssid })
+        // WPA2 com WPS ativo também é classificada como insegura (score < 50).
+        assertEquals(listOf("Aberta", "Antiga", "Vizinho"), NetworksViewModel.apply(nets, NetworkFilter.INSECURE, NetworkSort.NAME).map { it.ssid })
         assertEquals(listOf("Vizinho"), NetworksViewModel.apply(nets, NetworkFilter.WPS, NetworkSort.SIGNAL).map { it.ssid })
         assertEquals("Aberta", NetworksViewModel.apply(nets, NetworkFilter.ALL, NetworkSort.SIGNAL).first().ssid)
         assertEquals("Aberta", NetworksViewModel.apply(nets, NetworkFilter.ALL, NetworkSort.RISK).first().ssid)

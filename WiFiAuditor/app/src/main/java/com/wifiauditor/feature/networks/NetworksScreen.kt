@@ -144,7 +144,7 @@ private fun NetworkRow(ap: AccessPoint, connected: Boolean, onClick: () -> Unit)
                 }
                 Text(ap.bssid, style = MonoStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.wifiauditor.ui.components.PillRow {
                     Pill(ap.profile.primary.label, ap.profile.primary.color())
                     Pill("${ap.band.label} · ${ap.channel}", MaterialTheme.colorScheme.secondary)
                     if (ap.profile.wpsEnabled) Pill("WPS", CyberOrange)
@@ -153,7 +153,7 @@ private fun NetworkRow(ap: AccessPoint, connected: Boolean, onClick: () -> Unit)
             Spacer(Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(risk.score.toString(), style = MaterialTheme.typography.titleLarge, color = scoreColor(risk.score))
-                Text("score", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("pontos", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

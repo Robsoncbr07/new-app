@@ -117,18 +117,18 @@ private fun PasswordReportView(r: PasswordReport) {
     SectionCard(title = "Força", icon = Icons.Outlined.Lock) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(r.strength.label, style = MaterialTheme.typography.headlineMedium, color = r.strength.color(), modifier = Modifier.weight(1f))
-            Pill(String.format(Locale.US, "%.0f bits", r.effectiveEntropyBits), r.strength.color())
+            Pill(String.format(Locale.forLanguageTag("pt-BR"), "%.0f bits", r.effectiveEntropyBits), r.strength.color())
         }
         Spacer(Modifier.height(8.dp))
         MeterBar((r.effectiveEntropyBits / 100.0).toFloat(), r.strength.color())
         Spacer(Modifier.height(12.dp))
         InfoRow("Comprimento", "${r.length} caracteres")
         InfoRow("Alfabeto estimado", "${r.classes.poolSize} símbolos")
-        InfoRow("Entropia (força bruta)", String.format(Locale.US, "%.1f bits", r.bruteForceEntropyBits))
-        InfoRow("Entropia efetiva", String.format(Locale.US, "%.1f bits", r.effectiveEntropyBits))
-        InfoRow("Tentativas estimadas", String.format(Locale.US, "%.2e", r.estimatedGuesses))
+        InfoRow("Entropia (força bruta)", String.format(Locale.forLanguageTag("pt-BR"), "%.1f bits", r.bruteForceEntropyBits))
+        InfoRow("Entropia efetiva", String.format(Locale.forLanguageTag("pt-BR"), "%.1f bits", r.effectiveEntropyBits))
+        InfoRow("Tentativas estimadas", String.format(Locale.forLanguageTag("pt-BR"), "%.2e", r.estimatedGuesses))
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        com.wifiauditor.ui.components.PillRow {
             Pill("a-z", if (r.classes.lower) CyberGreen else Slate300)
             Pill("A-Z", if (r.classes.upper) CyberGreen else Slate300)
             Pill("0-9", if (r.classes.digits) CyberGreen else Slate300)

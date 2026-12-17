@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -133,7 +134,7 @@ fun DashboardScreen(
                     Spacer(Modifier.height(12.dp))
                     StackedBar(Severity.entries.filter { it != Severity.INFO }.map { ChartSlice(it.label, audit.count(it).toFloat(), it.color()) })
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.wifiauditor.ui.components.PillRow {
                         for (s in listOf(Severity.CRITICAL, Severity.HIGH, Severity.MEDIUM, Severity.LOW)) {
                             Pill("${audit.count(s)} ${s.label.lowercase()}", s.color())
                         }
@@ -158,17 +159,17 @@ fun DashboardScreen(
             }
 
             // Indicadores
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile("Redes próximas", wifi.networks.size.toString(), Icons.Outlined.Wifi, CyberCyan, Modifier.weight(1f),
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                StatTile("Redes próximas", wifi.networks.size.toString(), Icons.Outlined.Wifi, CyberCyan, Modifier.weight(1f).fillMaxHeight(),
                     caption = wifi.lastScanMillis?.let { "às " + formatTime(it) })
-                StatTile("Dispositivos", if (devices.status == TaskStatus.IDLE) "—" else devices.hosts.size.toString(), Icons.Outlined.Devices, CyberGreen, Modifier.weight(1f),
+                StatTile("Dispositivos", if (devices.status == TaskStatus.IDLE) "—" else devices.hosts.size.toString(), Icons.Outlined.Devices, CyberGreen, Modifier.weight(1f).fillMaxHeight(),
                     caption = if (devices.status == TaskStatus.RUNNING) "${(devices.progress * 100).toInt()}%" else null)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val openPorts = exposure.hosts.sumOf { it.openPorts.size }
-                StatTile("Serviços expostos", if (exposure.status == TaskStatus.IDLE) "—" else openPorts.toString(), Icons.Outlined.Lan, CyberAmber, Modifier.weight(1f))
+                StatTile("Serviços expostos", if (exposure.status == TaskStatus.IDLE) "—" else openPorts.toString(), Icons.Outlined.Lan, CyberAmber, Modifier.weight(1f).fillMaxHeight())
                 val severe = audit.count(Severity.CRITICAL) + audit.count(Severity.HIGH)
-                StatTile("Achados graves", severe.toString(), Icons.Outlined.BugReport, if (severe > 0) CyberRed else CyberGreen, Modifier.weight(1f))
+                StatTile("Achados graves", severe.toString(), Icons.Outlined.BugReport, if (severe > 0) CyberRed else CyberGreen, Modifier.weight(1f).fillMaxHeight())
             }
 
             // Rede conectada
@@ -264,7 +265,7 @@ private fun ConnectedNetworkCard(vm: DashboardViewModel, onOpenLan: () -> Unit) 
                     info.rssi?.let { SignalBars(WifiFrequency.signalQuality(it), scoreColor(WifiFrequency.signalQuality(it))) }
                 }
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.wifiauditor.ui.components.PillRow {
                     profile?.let { Pill(it.primary.label, it.primary.color()) } ?: Pill("Segurança ?", CyberAmber)
                     info.frequencyMhz?.let { Pill(WifiFrequency.band(it).label + " · canal " + WifiFrequency.channel(it), CyberCyan) }
                     if (profile?.wpsEnabled == true) Pill("WPS", CyberOrange)

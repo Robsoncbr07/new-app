@@ -17,7 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Grid4x4
 import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.PinOutlined
+import androidx.compose.material.icons.outlined.Pin
 import androidx.compose.material.icons.outlined.PowerOff
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Button
@@ -166,7 +166,7 @@ private fun BruteForceSection() {
                 val lg = log10(r.seconds.coerceAtLeast(1.0)).toFloat()
                 BarEntry(r.label.substringBefore(' '), lg, scoreColor(((lg / 15f) * 100).toInt().coerceIn(0, 100)))
             },
-            valueFormatter = { String.format(Locale.US, "%.0f", it) },
+            valueFormatter = { String.format(Locale.forLanguageTag("pt-BR"), "%.0f", it) },
         )
         Spacer(Modifier.height(8.dp))
         rows.forEach { r -> InfoRow(r.label, DurationFormatter.format(r.seconds)) }
@@ -178,7 +178,7 @@ private fun WpsSection(vm: SimulationViewModel) {
     val wifi by vm.wifi.collectAsStateWithLifecycle()
     val wpsNetworks = wifi.networks.filter { it.profile.wpsEnabled }
     val profile = remember(wifi) { vm.connectedProfile() }
-    SectionCard(title = "Ataque ao PIN WPS", icon = Icons.Outlined.PinOutlined) {
+    SectionCard(title = "Ataque ao PIN WPS", icon = Icons.Outlined.Pin) {
         Text(
             "O PIN WPS tem 8 dígitos, mas o roteador valida as duas metades separadamente e o último dígito é checksum: " +
                 "apenas ${WpsPinModel.WORST_CASE_ATTEMPTS} combinações no pior caso.",
